@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MergeGuard</title>
+    <link rel="stylesheet" href="/app.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">MergeGuard</p>
+        <h1>Change control for agent-heavy engineering teams.</h1>
+        <p class="lede">
+          Watch every pull request for operational, security, compliance, and production risk before a risky merge becomes an incident review.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="/api/audit">Audit API</a>
+          <code>POST /api/analyze</code>
+        </div>
+      </section>
+
+      <section class="risk-board" aria-label="Risk categories">
+        <article>
+          <span>01</span>
+          <h2>Map</h2>
+          <p>Changed files are mapped to services, controls, and fintech risk domains.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>Classify</h2>
+          <p>Risk findings are generated from policy, paths, and diff-level signals.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>Record</h2>
+          <p>Every review creates an audit-ready change-control record.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h2>Gate</h2>
+          <p>GitHub checks can flag or block high-risk pull requests.</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Latest audit records</p>
+            <h2>Risk queue</h2>
+          </div>
+          <button id="refresh" type="button">Refresh</button>
+        </div>
+        <div id="records" class="records" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

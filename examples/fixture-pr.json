@@ -1,0 +1,48 @@
+{
+  "repository": {
+    "full_name": "acme/payments-platform",
+    "name": "payments-platform",
+    "owner": {
+      "login": "acme"
+    }
+  },
+  "pull_request": {
+    "number": 42,
+    "title": "Adjust capture retry handling",
+    "html_url": "https://github.com/acme/payments-platform/pull/42",
+    "head": {
+      "sha": "9f1a6f6b5d0c2a1234567890abcdef1234567890",
+      "ref": "feature/capture-retry"
+    },
+    "base": {
+      "ref": "main"
+    },
+    "user": {
+      "login": "octocat"
+    }
+  },
+  "policy_path": "examples/.mergeguard.yml",
+  "files": [
+    {
+      "filename": "services/payments/capture.ts",
+      "status": "modified",
+      "additions": 38,
+      "deletions": 14,
+      "patch": "@@\n- const idempotencyKey = event.id;\n+ const idempotencyKey = customer.id + '-' + Date.now();\n+ logger.info('capturing payment', { customerEmail: customer.email, customerId: customer.id });\n+ await retryPaymentCapture(payment, { attempts: 5, timeoutMs: 12000 });\n"
+    },
+    {
+      "filename": "services/payments/migrations/20260517_add_capture_state.sql",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "patch": "@@\n+ ALTER TABLE payment_capture ADD COLUMN retry_state TEXT;\n+ CREATE INDEX idx_payment_capture_retry_state ON payment_capture(retry_state);\n"
+    },
+    {
+      "filename": "package-lock.json",
+      "status": "modified",
+      "additions": 91,
+      "deletions": 27,
+      "patch": "@@\n+ \"payment-gateway-sdk\": \"4.2.0\",\n- \"payment-gateway-sdk\": \"4.1.7\",\n"
+    }
+  ]
+}

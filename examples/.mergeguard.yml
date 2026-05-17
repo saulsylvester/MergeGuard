@@ -1,0 +1,43 @@
+services:
+  payments-api:
+    paths:
+      - "services/payments/**"
+      - "apps/payments/**"
+    risk_level: high
+    required_reviewers:
+      - payments-owner
+      - security
+
+  ledger:
+    paths:
+      - "services/ledger/**"
+      - "**/ledger/**"
+    risk_level: high
+    required_reviewers:
+      - finance-control
+
+controls:
+  idempotency:
+    paths:
+      - "**/payment*.ts"
+      - "**/capture*.ts"
+      - "**/webhook*.ts"
+    required_tests:
+      - duplicate_webhook_delivery
+      - retry_idempotency
+
+  pii_logging:
+    paths:
+      - "**/logger*"
+      - "**/audit*"
+      - "**/capture*.ts"
+    required_reviewers:
+      - data-protection
+
+  migration_rollback:
+    paths:
+      - "**/migration*"
+      - "**/migrations/**"
+      - "**/*.sql"
+    required_tests:
+      - migration_rollback

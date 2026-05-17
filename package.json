@@ -1,0 +1,24 @@
+{
+  "name": "mergeguard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A GitHub App that flags operational, security, compliance, and production risk in pull requests.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "MERGEGUARD_DEBUG=true node src/server.js",
+    "test": "node --test",
+    "analyze:fixture": "node scripts/analyze-fixture.js examples/fixture-pr.json examples/.mergeguard.yml"
+  },
+  "keywords": [
+    "github-app",
+    "change-control",
+    "fintech",
+    "risk",
+    "compliance"
+  ],
+  "license": "UNLICENSED"
+}
